@@ -1,6 +1,7 @@
 
 <script>
     import Sidebar from '#lib/components/Sidebar.svelte';
+    import SongList from '#lib/components/SongList.svelte';
     import { songs } from '#lib/data/songs.js';
 </script>
 
@@ -25,22 +26,7 @@
             </div>
         </section>
 
-        <section class="music-section">
-            <div class="section-header">
-                <h2>Recently Added</h2>
-                <span>{songs.length} songs</span>
-            </div>
-
-            <div class="song-grid">
-                {#each songs as song}
-                    <div class="song-card">
-                        <img src={song.cover} alt={song.album} />
-                        <h3>{song.title}</h3>
-                        <p>{song.artist}</p>
-                    </div>
-                {/each}
-            </div>
-        </section>
+        <SongList songs={songs} />
     </main>
 </div>
 

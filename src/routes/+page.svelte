@@ -1,7 +1,7 @@
 
 <script>
-    import Sidebar from '$lib/components/Sidebar.svelte';
-    import { songs } from '$lib/data/songs.js';
+    import Sidebar from '#lib/components/Sidebar.svelte';
+    import { songs } from '#lib/data/songs.js';
 </script>
 
 <div class="app-container">

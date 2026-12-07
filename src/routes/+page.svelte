@@ -5,6 +5,8 @@
     import SongList from '#lib/components/SongList.svelte';
     import PlayerControls from '#lib/components/PlayerControls.svelte';
     import { songs } from '#lib/data/songs.js';
+    // Importiert die Komponente für den aktuellen Song.
+    import NowPlaying from '#lib/components/NowPlaying.svelte';
 
     // Speichert den Index des aktuell ausgewählten Songs.
     let currentIndex = $state(0);
@@ -87,15 +89,21 @@
             onended={nextSong}
         ></audio>
 
-        <!-- Zeigt die Steuerung des Musikplayers an. -->
+        <!-- Zeigt den aktuellen Song und die Player-Steuerung an. -->
         <div class="player-bar">
-            <PlayerControls
-                {isPlaying}
-                onPlayPause={togglePlay}
-                onNext={nextSong}
-                onPrevious={previousSong}
-            />
-        </div>
+
+        <!-- Zeigt Cover, Titel und Künstler an. -->
+        <NowPlaying song={currentSong} />
+
+        <!-- Zeigt die Wiedergabesteuerung an. -->
+        <PlayerControls
+            {isPlaying}
+            onPlayPause={togglePlay}
+            onNext={nextSong}
+            onPrevious={previousSong}
+        />
+
+    </div>
 
     </main>
 </div>
@@ -233,15 +241,20 @@
         }
     }
 
-    /* Positioniert den Musikplayer am unteren Bildschirmrand. */
+        /* Positioniert den Musikplayer am unteren Bildschirmrand. */
         .player-bar {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: #171717;
-            border-top: 1px solid #333;
-            padding: 20px;
-            z-index: 100;
-        }
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: #171717;
+        border-top: 1px solid #333;
+        padding: 20px;
+        z-index: 100;
+
+        /* Ordnet die Songinformationen und Steuerung nebeneinander an. */
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
 </style>

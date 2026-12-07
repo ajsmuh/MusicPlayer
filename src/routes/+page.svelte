@@ -1,9 +1,58 @@
 
+
 <script>
     import Sidebar from '#lib/components/Sidebar.svelte';
     import SongList from '#lib/components/SongList.svelte';
+    import PlayerControls from '#lib/components/PlayerControls.svelte';
     import { songs } from '#lib/data/songs.js';
+
+    // Speichert den Index des aktuell ausgewählten Songs.
+    let currentIndex = $state(0);
+
+    // Speichert den aktuellen Song.
+    let currentSong = $derived(songs[currentIndex]);
+
+    // Speichert, ob gerade Musik abgespielt wird.
+    let isPlaying = $state(false);
+
+    // Speichert das HTML-Audio-Element.
+    let audio;
+
+    // Spielt den ausgewählten Song ab.
+    async function selectSong(song) {
+        currentIndex = songs.findIndex(s => s.id === song.id);
+
+        // Setzt die Audiodatei des ausgewählten Songs.
+        audio.src = song.src;
+
+        // Startet die Wiedergabe.
+        await audio.play();
+    }
+
+    // Wechselt zwischen Wiedergabe und Pause.
+    async function togglePlay() {
+        if (audio.paused) {
+            await audio.play();
+        } else {
+            audio.pause();
+        }
+    }
+
+    // Spielt den nächsten Song ab.
+    function nextSong() {
+        let nextIndex = (currentIndex + 1) % songs.length;
+        selectSong(songs[nextIndex]);
+    }
+
+    // Spielt den vorherigen Song ab.
+    function previousSong() {
+        let previousIndex =
+            (currentIndex - 1 + songs.length) % songs.length;
+
+        selectSong(songs[previousIndex]);
+    }
 </script>
+
 
 <div class="app-container">
     <Sidebar />
@@ -26,7 +75,28 @@
             </div>
         </section>
 
-        <SongList songs={songs} />
+        <!-- Startet den ausgewählten Song beim Anklicken. -->
+        <SongList songs={songs} onSelect={selectSong} />
+
+        <!-- Verbindet das Audio-Element mit der Variable audio. -->
+        <audio
+            bind:this={audio}
+            src={songs[0].src}
+            onplay={() => isPlaying = true}
+            onpause={() => isPlaying = false}
+            onended={nextSong}
+        ></audio>
+
+        <!-- Zeigt die Steuerung des Musikplayers an. -->
+        <div class="player-bar">
+            <PlayerControls
+                {isPlaying}
+                onPlayPause={togglePlay}
+                onNext={nextSong}
+                onPrevious={previousSong}
+            />
+        </div>
+
     </main>
 </div>
 
@@ -162,4 +232,16 @@
             font-size: 29px;
         }
     }
+
+    /* Positioniert den Musikplayer am unteren Bildschirmrand. */
+        .player-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #171717;
+            border-top: 1px solid #333;
+            padding: 20px;
+            z-index: 100;
+        }
 </style>

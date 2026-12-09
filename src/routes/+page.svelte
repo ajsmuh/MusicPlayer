@@ -9,6 +9,8 @@
     import NowPlaying from '#lib/components/NowPlaying.svelte';
     // Imports the playback progress bar.
     import ProgressBar from '#lib/components/ProgressBar.svelte';
+    // Imports the volume control component.
+    import VolumeControl from '#lib/components/VolumeControl.svelte';
 
     // Stores the current playback time in seconds.
     let currentTime = $state(0);
@@ -67,6 +69,26 @@
 
         selectSong(songs[previousIndex]);
     }
+
+    // Stores the current volume.
+    let volume = $state(1);
+
+    // Stores whether the audio is muted.
+        let isMuted = $state(false);
+
+    // Changes the audio volume.
+    function changeVolume(value) {
+        volume = value;
+        audio.volume = value;
+        audio.muted = false;
+        isMuted = false;
+    }
+
+    // Toggles between muted and unmuted audio.
+    function toggleMute() {
+        isMuted = !isMuted;
+        audio.muted = isMuted;
+    }
 </script>
 
 
@@ -105,30 +127,40 @@
             onloadedmetadata={() => duration = audio.duration}
         ></audio>
 
-         <!-- Displays the current song and playback controls. -->
-        <div class="player-bar">
 
-            <NowPlaying song={currentSong} />
+<!-- Displays the current song and playback controls. -->
+<div class="player-bar">
 
-            <!-- Groups the playback controls and progress bar. -->
-            <div class="player-center">
+    <!-- Displays the current song information. -->
+    <NowPlaying song={currentSong} />
 
-                <PlayerControls
-                    {isPlaying}
-                    onPlayPause={togglePlay}
-                    onNext={nextSong}
-                    onPrevious={previousSong}
-                />
+    <!-- Groups the playback controls and progress bar. -->
+    <div class="player-center">
 
-                <ProgressBar
-                    {currentTime}
-                    {duration}
-                    onSeek={seek}
-                />
+        <PlayerControls
+            {isPlaying}
+            onPlayPause={togglePlay}
+            onNext={nextSong}
+            onPrevious={previousSong}
+        />
 
-            </div>
+        <ProgressBar
+            {currentTime}
+            {duration}
+            onSeek={seek}
+        />
 
-        </div>
+    </div>
+
+    <!-- Displays the volume controls. -->
+    <VolumeControl
+        {volume}
+        {isMuted}
+        onVolumeChange={changeVolume}
+        onMute={toggleMute}
+    />
+
+</div>
 </main>
 </div>
 
@@ -265,8 +297,9 @@
         }
     }
 
-        /* Positioniert den Musikplayer am unteren Bildschirmrand. */
-        .player-bar {
+   
+    /* Positions the music player at the bottom of the screen. */
+    .player-bar {
         position: fixed;
         bottom: 0;
         left: 0;
@@ -275,19 +308,18 @@
         border-top: 1px solid #333;
         padding: 20px;
         z-index: 100;
-
-        /* Ordnet die Songinformationen und Steuerung nebeneinander an. */
         display: flex;
         align-items: center;
         justify-content: space-between;
-
-        /* Arranges the controls above the progress bar. */
-        .player-center {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
-            width: 40%;
-        }
     }
+
+    /* Arranges the controls above the progress bar. */
+    .player-center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        width: 40%;
+    }
+
 </style>

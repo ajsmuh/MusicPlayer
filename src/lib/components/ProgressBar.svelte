@@ -20,14 +20,15 @@
     <!-- Displays the current playback time. -->
     <span>{formatTime(currentTime)}</span>
 
-    <!-- Allows the user to jump to a specific position in the song. -->
+  <!-- Allows the user to jump to a specific playback position. -->
     <input
         type="range"
         min="0"
-        max={duration || 0}
+        max={Number.isFinite(duration) ? duration : 0}
         value={currentTime}
         step="0.1"
         oninput={(event) => onSeek(Number(event.currentTarget.value))}
+        disabled={!Number.isFinite(duration) || duration <= 0}
         aria-label="Playback progress"
     />
 

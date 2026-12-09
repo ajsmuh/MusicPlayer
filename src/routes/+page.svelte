@@ -18,10 +18,12 @@
     // Stores the total duration of the current song.
     let duration = $state(0);
 
-    // Changes the playback position of the audio.
+   // Changes the playback position of the audio.
     function seek(time) {
-        audio.currentTime = time;
-        currentTime = time;
+        if (audio && Number.isFinite(audio.duration)) {
+            audio.currentTime = time;
+            currentTime = audio.currentTime;
+        }
     }
 
     // Speichert den Index des aktuell ausgewählten Songs.
@@ -116,15 +118,16 @@
         <!-- Startet den ausgewählten Song beim Anklicken. -->
         <SongList songs={songs} onSelect={selectSong} />
 
-      <!-- Handles audio playback and updates the playback information. -->
+        <!-- Handles audio playback and synchronizes playback information. -->
         <audio
             bind:this={audio}
+            bind:currentTime={currentTime}
+            bind:duration={duration}
             src={songs[0].src}
+            preload="metadata"
             onplay={() => isPlaying = true}
             onpause={() => isPlaying = false}
             onended={nextSong}
-            ontimeupdate={() => currentTime = audio.currentTime}
-            onloadedmetadata={() => duration = audio.duration}
         ></audio>
 
 

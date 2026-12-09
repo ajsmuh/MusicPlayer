@@ -7,6 +7,20 @@
     import { songs } from '#lib/data/songs.js';
     // Importiert die Komponente für den aktuellen Song.
     import NowPlaying from '#lib/components/NowPlaying.svelte';
+    // Imports the playback progress bar.
+    import ProgressBar from '#lib/components/ProgressBar.svelte';
+
+    // Stores the current playback time in seconds.
+    let currentTime = $state(0);
+
+    // Stores the total duration of the current song.
+    let duration = $state(0);
+
+    // Changes the playback position of the audio.
+    function seek(time) {
+        audio.currentTime = time;
+        currentTime = time;
+    }
 
     // Speichert den Index des aktuell ausgewählten Songs.
     let currentIndex = $state(0);
@@ -80,32 +94,42 @@
         <!-- Startet den ausgewählten Song beim Anklicken. -->
         <SongList songs={songs} onSelect={selectSong} />
 
-        <!-- Verbindet das Audio-Element mit der Variable audio. -->
+      <!-- Handles audio playback and updates the playback information. -->
         <audio
             bind:this={audio}
             src={songs[0].src}
             onplay={() => isPlaying = true}
             onpause={() => isPlaying = false}
             onended={nextSong}
+            ontimeupdate={() => currentTime = audio.currentTime}
+            onloadedmetadata={() => duration = audio.duration}
         ></audio>
 
-        <!-- Zeigt den aktuellen Song und die Player-Steuerung an. -->
+         <!-- Displays the current song and playback controls. -->
         <div class="player-bar">
 
-        <!-- Zeigt Cover, Titel und Künstler an. -->
-        <NowPlaying song={currentSong} />
+            <NowPlaying song={currentSong} />
 
-        <!-- Zeigt die Wiedergabesteuerung an. -->
-        <PlayerControls
-            {isPlaying}
-            onPlayPause={togglePlay}
-            onNext={nextSong}
-            onPrevious={previousSong}
-        />
+            <!-- Groups the playback controls and progress bar. -->
+            <div class="player-center">
 
-    </div>
+                <PlayerControls
+                    {isPlaying}
+                    onPlayPause={togglePlay}
+                    onNext={nextSong}
+                    onPrevious={previousSong}
+                />
 
-    </main>
+                <ProgressBar
+                    {currentTime}
+                    {duration}
+                    onSeek={seek}
+                />
+
+            </div>
+
+        </div>
+</main>
 </div>
 
 <style>
@@ -256,5 +280,14 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+
+        /* Arranges the controls above the progress bar. */
+        .player-center {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            width: 40%;
+        }
     }
 </style>

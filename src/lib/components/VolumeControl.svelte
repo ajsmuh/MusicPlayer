@@ -2,6 +2,9 @@
 <script>
     // Receives the volume, mute status and control functions.
     let { volume, isMuted, onVolumeChange, onMute } = $props();
+
+    // Imports the volume control icons.
+    import { Volume2, VolumeX } from 'lucide-svelte';
 </script>
 
 <!-- Displays the volume controls. -->
@@ -12,7 +15,11 @@
         onclick={onMute}
         aria-label={isMuted ? 'Unmute' : 'Mute'}
     >
-        {isMuted || volume === 0 ? '🔇' : '🔊'}
+    {#if isMuted || volume === 0}
+        <VolumeX size={22} />
+    {:else}
+        <Volume2 size={22} />
+    {/if}
     </button>
 
     <!-- Allows the user to adjust the volume. -->

@@ -3,6 +3,7 @@
     // Imports the playback control icons.
     import { Shuffle, SkipBack, Play, Pause, SkipForward, Repeat } from 'lucide-svelte';
 
+
     // Receives the playback states and control functions.
     let {
         isPlaying,

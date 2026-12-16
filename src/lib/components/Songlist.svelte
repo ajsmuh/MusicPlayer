@@ -1,6 +1,6 @@
-
 <script>
-    let { songs, onSelect = () => {} } = $props();
+    // Receives the songs, selected song ID and selection function.
+    let { songs, currentSongId, onSelect = () => {} } = $props();
 </script>
 
 <section class="music-section" id="library">
@@ -16,9 +16,10 @@
     <div class="song-grid">
         {#each songs as song, i (song.id)}
             <button
-                class="song-card"
-                onclick={() => onSelect(song)}
-                aria-label="Select {song.title} by {song.artist}"
+            class="song-card"
+            class:active={song.id === currentSongId}
+            onclick={() => onSelect(song)}
+            aria-label="Select {song.title} by {song.artist}"
             >
                 <div class="cover-container">
                     <img src={song.cover} alt="{song.album} cover" />
@@ -179,5 +180,22 @@
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 18px;
         }
+    }
+
+    /* Highlights the currently selected song cover. */
+    .song-card.active .cover-container {
+        outline: 2px solid #d7ff3f;
+        outline-offset: 4px;
+    }
+
+    /* Highlights the title of the selected song. */
+    .song-card.active h3 {
+        color: #d7ff3f;
+    }
+
+    /* Keeps the play icon visible on the selected song. */
+    .song-card.active .play-overlay {
+        opacity: 1;
+        transform: translateY(0);
     }
 </style>

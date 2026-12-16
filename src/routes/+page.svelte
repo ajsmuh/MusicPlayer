@@ -142,8 +142,12 @@
             </div>
         </section>
 
-        <!-- Startet den ausgewählten Song beim Anklicken. -->
-        <SongList songs={songs} onSelect={selectSong} />
+        <!-- Displays the songs and highlights the current selection. -->
+        <SongList
+            songs={songs}
+            currentSongId={currentSong.id}
+            onSelect={selectSong}
+        />
 
         <!-- Handles audio playback and synchronizes playback information. -->
         <audio

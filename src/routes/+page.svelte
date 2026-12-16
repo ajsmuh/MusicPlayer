@@ -18,6 +18,14 @@
     // Stores the total duration of the current song.
     let duration = $state(0);
 
+    // Stores the IDs of favourite songs.
+    let favourites = $state([]);
+
+    // Returns all songs marked as favourites.
+    let favouriteSongs = $derived(
+        songs.filter(song => favourites.includes(song.id))
+    );
+
    // Changes the playback position of the audio.
     function seek(time) {
         if (audio && Number.isFinite(audio.duration)) {
@@ -49,6 +57,17 @@
     // Enables or disables repeat mode.
     function toggleRepeat() {
         isRepeat = !isRepeat;
+    }
+    
+    // Adds or removes a song from the favourites.
+    function toggleFavourite(song) {
+        if (favourites.includes(song.id)) {
+            // Removes the song if it is already a favourite.
+            favourites = favourites.filter(id => id !== song.id);
+        } else {
+            // Adds the song to the favourites.
+            favourites = [...favourites, song.id];
+        }
     }
 
     // Speichert das HTML-Audio-Element.

@@ -1,6 +1,15 @@
 <script>
-    // Receives the songs, selected song ID and selection function.
-    let { songs, currentSongId, onSelect = () => {} } = $props();
+    // Imports the heart icon.
+    import { Heart } from 'lucide-svelte';
+
+    // Receives the songs and favourite controls.
+    let {
+        songs,
+        currentSongId,
+        favourites = [],
+        onSelect,
+        onFavourite
+    } = $props();
 </script>
 
 <section class="music-section" id="library">
@@ -15,32 +24,49 @@
 
     <div class="song-grid">
         {#each songs as song, i (song.id)}
-            <button
+        <div class="song-wrapper">
+
+        <!-- Selects and plays the song. -->
+        <button
             class="song-card"
             class:active={song.id === currentSongId}
             onclick={() => onSelect(song)}
             aria-label="Select {song.title} by {song.artist}"
-            >
-                <div class="cover-container">
-                    <img src={song.cover} alt="{song.album} cover" />
+        >
+            <div class="cover-container">
+                <img src={song.cover} alt="{song.title} cover" />
 
-                    <div class="track-number">
-                        {String(i + 1).padStart(2, '0')}
-                    </div>
-
-                    <div class="play-overlay">▶</div>
+                <div class="track-number">
+                    {String(i + 1).padStart(2, '0')}
                 </div>
 
-                <div class="song-info">
-                    <div>
-                        <h3>{song.title}</h3>
-                        <p>{song.artist}</p>
-                    </div>
+                <div class="play-overlay">▶</div>
+            </div>
 
-                    <span class="song-arrow">↗</span>
+            <div class="song-info">
+                <div>
+                    <h3>{song.title}</h3>
+                    <p>{song.artist}</p>
                 </div>
-            </button>
-        {/each}
+            </div>
+        </button>
+
+        <!-- Adds or removes the song from favourites. -->
+        <button
+            class="favourite-button"
+            class:liked={favourites.includes(song.id)}
+            onclick={() => onFavourite(song)}
+            aria-label="Favourite {song.title}"
+            aria-pressed={favourites.includes(song.id)}
+        >
+            <Heart
+                size={22}
+                fill={favourites.includes(song.id) ? 'currentColor' : 'none'}
+            />
+        </button>
+
+    </div>
+{/each}
     </div>
 </section>
 
@@ -165,11 +191,6 @@
         font-size: 12px;
     }
 
-    .song-arrow {
-        color: #d7ff3f;
-        font-size: 20px;
-    }
-
     .song-card:focus-visible {
         outline: 2px solid #d7ff3f;
         outline-offset: 5px;
@@ -197,5 +218,39 @@
     .song-card.active .play-overlay {
         opacity: 1;
         transform: translateY(0);
+    }
+
+    /* Positions the song card and favourite button. */
+    .song-wrapper {
+        position: relative;
+        min-width: 0;
+    }
+
+    /* Reserves space for the heart icon. */
+    .song-info {
+        padding-right: 35px;
+    }
+
+    /* Styles the favourite button. */
+    .favourite-button {
+        position: absolute;
+        bottom: 8px;
+        right: 0;
+        background: transparent;
+        border: none;
+        color: #888;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    /* Changes the heart color on hover. */
+    .favourite-button:hover {
+        color: #d7ff3f;
+        transform: scale(1.1);
+    }
+
+    /* Highlights favourite songs. */
+    .favourite-button.liked {
+        color: #d7ff3f;
     }
 </style>

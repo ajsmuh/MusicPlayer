@@ -58,7 +58,7 @@
     function toggleRepeat() {
         isRepeat = !isRepeat;
     }
-    
+
     // Adds or removes a song from the favourites.
     function toggleFavourite(song) {
         if (favourites.includes(song.id)) {
@@ -161,12 +161,14 @@
             </div>
         </section>
 
-        <!-- Displays the songs and highlights the current selection. -->
-        <SongList
-            songs={songs}
-            currentSongId={currentSong.id}
-            onSelect={selectSong}
-        />
+       <!-- Displays the songs and their favourite states. -->
+    <SongList
+        songs={songs}
+        currentSongId={currentSong.id} 
+        {favourites}
+        onSelect={selectSong}
+        onFavourite={toggleFavourite}
+    />
 
         <!-- Handles audio playback and synchronizes playback information. -->
         <audio

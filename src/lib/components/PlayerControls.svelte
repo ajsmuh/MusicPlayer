@@ -1,5 +1,8 @@
 
 <script>
+    // Imports the playback control icons.
+    import { Shuffle, SkipBack, Play, Pause, SkipForward, Repeat } from 'lucide-svelte';
+
     // Receives the playback states and control functions.
     let {
         isPlaying,
@@ -37,7 +40,11 @@
         onclick={onPlayPause}
         aria-label={isPlaying ? 'Pause' : 'Play'}
     >
-        {isPlaying ? '⏸' : '▶'}
+        {#if isPlaying}
+        <Pause size={28} />
+         {:else}
+        <Play size={28} />
+         {/if}
     </button>
 
     <!-- Spielt den nächsten Song ab. -->
@@ -94,7 +101,7 @@
     /* Vergrößert den Play/Pause-Button beim Hover. */
     .play-button:hover {
         transform: scale(1.08);
-        color: #111;
+        color: #111
     }
 
     /* Highlights enabled shuffle and repeat modes. */
@@ -103,4 +110,4 @@
         color: #111;
         border-radius: 6px;
     }
-</style>
+</style>    

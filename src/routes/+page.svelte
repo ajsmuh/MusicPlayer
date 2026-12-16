@@ -361,4 +361,26 @@
         width: 40%;
     }
 
+    /* Prevents the player bar from covering the song cards. */
+    .main-content {
+        padding-bottom: 150px;
+    }
+
+    /* Adjusts the player layout for smaller screens. */
+    @media (max-width: 700px) {
+        .player-bar {
+            flex-direction: column;
+            gap: 15px;
+            padding: 15px;
+        }
+
+        .player-center {
+            width: 100%;
+        }
+
+        .main-content {
+            padding-bottom: 260px;
+        }
+    }
+
 </style>

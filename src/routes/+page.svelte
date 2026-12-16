@@ -35,6 +35,22 @@
     // Speichert, ob gerade Musik abgespielt wird.
     let isPlaying = $state(false);
 
+    // Stores whether shuffle mode is enabled.
+    let isShuffle = $state(false);
+
+    // Stores whether repeat mode is enabled.
+    let isRepeat = $state(false);
+
+    // Enables or disables shuffle mode.
+    function toggleShuffle() {
+        isShuffle = !isShuffle;
+    }
+
+    // Enables or disables repeat mode.
+    function toggleRepeat() {
+        isRepeat = !isRepeat;
+    }
+
     // Speichert das HTML-Audio-Element.
     let audio;
 
@@ -58,9 +74,20 @@
         }
     }
 
-    // Spielt den nächsten Song ab.
+    // Plays the next song depending on the shuffle mode.
     function nextSong() {
-        let nextIndex = (currentIndex + 1) % songs.length;
+        let nextIndex;
+
+        if (isShuffle && songs.length > 1) {
+            // Selects a random song different from the current song.
+            do {
+                nextIndex = Math.floor(Math.random() * songs.length);
+            } while (nextIndex === currentIndex);
+        } else {
+            // Selects the next song in the list.
+            nextIndex = (currentIndex + 1) % songs.length;
+        }
+
         selectSong(songs[nextIndex]);
     }
 
@@ -128,6 +155,7 @@
             onplay={() => isPlaying = true}
             onpause={() => isPlaying = false}
             onended={nextSong}
+            loop={isRepeat}
         ></audio>
 
 
@@ -141,11 +169,15 @@
     <div class="player-center">
 
         <PlayerControls
-            {isPlaying}
-            onPlayPause={togglePlay}
-            onNext={nextSong}
-            onPrevious={previousSong}
-        />
+        {isPlaying}
+        {isShuffle}
+        {isRepeat}
+        onPlayPause={togglePlay}
+        onNext={nextSong}
+        onPrevious={previousSong}
+        onShuffle={toggleShuffle}
+        onRepeat={toggleRepeat}
+    />
 
         <ProgressBar
             {currentTime}

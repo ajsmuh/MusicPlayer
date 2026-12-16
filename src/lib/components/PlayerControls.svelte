@@ -1,11 +1,30 @@
 
 <script>
-    // Empfängt den Wiedergabestatus und die Funktionen der Hauptseite.
-    let { isPlaying, onPlayPause, onNext, onPrevious } = $props();
+    // Receives the playback states and control functions.
+    let {
+        isPlaying,
+        isShuffle,
+        isRepeat,
+        onPlayPause,
+        onNext,
+        onPrevious,
+        onShuffle,
+        onRepeat
+    } = $props();
+
 </script>
 
-<!-- Erstellt die Steuerung des Musikplayers. -->
-<div class="player-controls">
+    <!-- Erstellt die Steuerung des Musikplayers. -->
+    <div class="player-controls">
+    <!-- Enables or disables shuffle mode. -->
+    <button
+        class:active={isShuffle}
+        onclick={onShuffle}
+        aria-label="Shuffle"
+        aria-pressed={isShuffle}
+    >
+        🔀
+    </button>
 
     <!-- Spielt den vorherigen Song ab. -->
     <button onclick={onPrevious} aria-label="Previous song">
@@ -24,6 +43,15 @@
     <!-- Spielt den nächsten Song ab. -->
     <button onclick={onNext} aria-label="Next song">
         ⏭
+    </button>
+    <!-- Enables or disables repeat mode. -->
+    <button
+        class:active={isRepeat}
+        onclick={onRepeat}
+        aria-label="Repeat"
+        aria-pressed={isRepeat}
+    >
+        🔁
     </button>
 
 </div>
@@ -67,5 +95,12 @@
     .play-button:hover {
         transform: scale(1.08);
         color: #111;
+    }
+
+    /* Highlights enabled shuffle and repeat modes. */
+    button.active {
+        background: #d7ff3f;
+        color: #111;
+        border-radius: 6px;
     }
 </style>
